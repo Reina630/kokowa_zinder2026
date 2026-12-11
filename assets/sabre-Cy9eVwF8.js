@@ -1,0 +1,1 @@
+var e=`/kokowa_zinder2026/assets/sabre-C9j2_NSm.webp`;export{e as t};
