@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
-import { ShieldOff, ShieldCheck, Trash2, User as UserIcon } from "lucide-react";
+import { Heart, ShieldOff, ShieldCheck, Trash2, User as UserIcon } from "lucide-react";
 import { eliminatedWrestlerIds, wrestlers as siteWrestlers } from "@/lib/kokowa-data";
+import { resetAllLikes } from "@/lib/likes-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -126,6 +127,28 @@ function Admin() {
   return (
     <div className="mx-auto max-w-5xl px-4 pb-20">
       <PageTitle kicker="Interne" title="Administration" />
+
+      <div className="mb-8 flex items-center justify-between gap-3 rounded-2xl border border-primary/15 bg-card/60 p-4">
+        <div>
+          <p className="font-semibold">Compteurs de likes</p>
+          <p className="text-xs text-muted-foreground">
+            Remet tous les lutteurs à 0 like (les likes simulés du public continuent ensuite).
+          </p>
+        </div>
+        <Button
+          variant="source"
+          size="source"
+          type="button"
+          onClick={() => {
+            if (window.confirm("Réinitialiser le compteur de likes de tous les lutteurs à 0 ?")) {
+              resetAllLikes();
+            }
+          }}
+          className="flex shrink-0 items-center gap-2 rounded-full border border-primary/40 px-4 py-2 text-xs font-bold uppercase tracking-wider transition hover:bg-primary/10"
+        >
+          <Heart className="h-4 w-4" /> Réinitialiser les likes
+        </Button>
+      </div>
 
       <Tabs defaultValue="wrestlers">
         <TabsList className="mx-auto flex w-full max-w-md">

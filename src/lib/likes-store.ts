@@ -50,6 +50,17 @@ export function addRemoteLikes(id: string, n: number) {
   emit();
 }
 
+/** Resets every wrestler's like count to 0 and clears "liked by me" state. */
+export function resetAllLikes() {
+  load();
+  state = {
+    counts: Object.fromEntries(Object.keys(state.counts).map((id) => [id, 0])),
+    mine: {},
+  };
+  save();
+  emit();
+}
+
 const subscribe = (l: () => void) => {
   load();
   listeners.add(l);

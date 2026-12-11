@@ -82,18 +82,18 @@ function Score() {
       </Button>
       <h1 className="score-title text-center font-display text-5xl uppercase md:text-6xl">Score</h1>
       <p className="score-subtitle mt-1 text-center text-muted-foreground">
-        {currentBout.ring} · {currentBout.round}
+        {currentBout.ring}
       </p>
 
       <section className="score-section mt-8">
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <span className="inline-flex items-center gap-2 rounded-full bg-live px-3 py-1 text-xs font-bold uppercase tracking-widest text-foreground">
+          {/* <span className="inline-flex items-center gap-2 rounded-full bg-live px-3 py-1 text-xs font-bold uppercase tracking-widest text-foreground">
             <span className="h-2 w-2 animate-pulse rounded-full bg-foreground" />{" "}
             {currentBout.round}
-          </span>
-          <span className="font-display text-lg tabular-nums text-muted-foreground">
+          </span> */}
+          {/* <span className="font-display text-lg tabular-nums text-muted-foreground">
             {mm}:{ss}
-          </span>
+          </span> */}
         </div>
         <div className="score-match mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
           <div className="score-fighter score-fighter-a"><FighterCard w={a} label="A" /></div>
