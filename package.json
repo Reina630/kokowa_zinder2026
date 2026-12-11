@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "deploy": "npm run build && gh-pages --dotfiles -d .output/public"
+    "build:static": "vite build && node scripts/export-static.mjs",
+    "deploy": "npm run build:static && gh-pages --dotfiles -d .output/public"
   },
   "overrides": {
     "rolldown": "1.2.1",

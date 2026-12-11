@@ -20,8 +20,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  // Static prerender: GitHub Pages can't run the Nitro server, so every route
-  // is rendered to its own HTML file at build time (crawled from "/" via the
-  // nav links) and served as plain static files, with a 404.html fallback.
-  // nitro: { preset: "github-pages" },
+  // Nitro's "github-pages"/static preset crashes in this beta release, and
+  // `vite preview` can't find this project's custom server entry either. So
+  // GitHub Pages export runs the plain Node server this preset builds
+  // (scripts/export-static.mjs) and saves each route's rendered HTML.
+  // See `npm run deploy`.
+  nitro: { preset: "node-server" },
 });
