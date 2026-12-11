@@ -9,10 +9,19 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages project page: served from /kokowa_zinder2026/, not the domain
+// root, so every asset/route reference needs that prefix.
+const base = "/kokowa_zinder2026/";
+
 export default defineConfig({
+  vite: { base },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Static prerender: GitHub Pages can't run the Nitro server, so every route
+  // is rendered to its own HTML file at build time (crawled from "/" via the
+  // nav links) and served as plain static files, with a 404.html fallback.
+  // nitro: { preset: "github-pages" },
 });
