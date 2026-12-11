@@ -48,7 +48,7 @@ function Lutteurs() {
   const paginated = list.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   return (
     <div className="mx-auto max-w-7xl px-4">
-      <PageTitle kicker="Sabre National 2026" title="Les lutteurs">
+      <PageTitle kicker="Sabre National 2026" title="Nos lutteurs">
         Likez vos champions et suivez leur palmarès.
       </PageTitle>
       {/* Filtre par région désactivé : désormais chaque lutteur combat en son

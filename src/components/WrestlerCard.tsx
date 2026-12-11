@@ -107,7 +107,7 @@ export function WrestlerCard({ w, rank }: { w: Wrestler; rank?: number }) {
             <div>
               <p className="font-display text-4xl leading-none text-gold">{w.wins}</p>
               <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                Victoires · {w.losses} défaites
+                Victoires
               </p>
             </div>
             <div onClick={(e) => e.stopPropagation()}>

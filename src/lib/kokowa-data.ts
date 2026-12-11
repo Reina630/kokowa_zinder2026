@@ -189,16 +189,6 @@ export const upcomingBouts = [
   { a: "hamidou", b: "moussa", time: "17:50" },
 ];
 
-export const history = [
-  { year: 2025, city: "Dosso", champion: "Issaka Issaka", region: "Tahoua", edition: 46 },
-  { year: 2024, city: "Tillabéri", champion: "Kadri Abdou", region: "Zinder", edition: 45 },
-  { year: 2023, city: "Tahoua", champion: "Issaka Issaka", region: "Tahoua", edition: 44 },
-  { year: 2022, city: "Agadez", champion: "Salissou Garba", region: "Maradi", edition: 43 },
-  { year: 2021, city: "Maradi", champion: "Kadri Abdou", region: "Zinder", edition: 42 },
-  { year: 2019, city: "Diffa", champion: "Moussa Harouna", region: "Dosso", edition: 41 },
-  { year: 2018, city: "Niamey", champion: "Hamidou Seyni", region: "Tillabéri", edition: 40 },
-];
-
 export const news = [
   {
     id: 1,

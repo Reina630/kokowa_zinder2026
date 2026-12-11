@@ -7,9 +7,9 @@ import bande from "@/assets/bande-motif.webp";
 
 export const nav = [
   { to: "/", label: "Accueil" },
-  { to: "/lutteurs", label: "Lutteurs" },
+  { to: "/lutteurs", label: "Nos lutteurs" },
   { to: "/score", label: "Score" },
-  // { to: "/historique", label: "Historique" },
+  { to: "/historique", label: "Historique" },
   { to: "/faq", label: "FAQ" },
   { to: "/actualite", label: "Actualité" },
 ] as const;

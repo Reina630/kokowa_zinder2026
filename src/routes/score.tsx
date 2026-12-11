@@ -1,16 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Heart, MonitorPlay, X } from "lucide-react";
 import logo from "@/assets/kokowa-logo.webp";
 import sabre from "@/assets/sabre.webp";
-import {
-  currentBout,
-  finishedBouts,
-  getWrestler,
-  upcomingBouts,
-  type Wrestler,
-} from "@/lib/kokowa-data";
+import { currentBout, finishedBouts, getWrestler, type Wrestler } from "@/lib/kokowa-data";
 import { addRemoteLikes, useLikes } from "@/lib/likes-store";
 import { LikeButton, fmt } from "@/components/LikeButton";
 import { ArenaBackdrop } from "@/components/ArenaBackdrop";
@@ -74,7 +68,7 @@ function Score() {
       <Projection a={a} b={b} ca={ca} cb={cb} pct={pct} clock={`${mm}:${ss}`} onExit={exitProj} />
     );
   return (
-    <div className="relative mx-auto max-w-5xl px-4 py-10">
+    <div className="score-page relative mx-auto max-w-5xl px-4 py-10">
       <Button
         variant="source"
         size="source"
@@ -86,16 +80,13 @@ function Score() {
       >
         <MonitorPlay className="h-4 w-4" />
       </Button>
-      <h1 className="text-center font-display text-5xl uppercase md:text-6xl">Score</h1>
-      <p className="mt-1 text-center text-muted-foreground">
-        {currentBout.ring} · programme du jour
+      <h1 className="score-title text-center font-display text-5xl uppercase md:text-6xl">Score</h1>
+      <p className="score-subtitle mt-1 text-center text-muted-foreground">
+        {currentBout.ring} · {currentBout.round}
       </p>
 
-      <SectionHeading className="mt-10">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-live" /> Combat en cours
-      </SectionHeading>
-      <section className="rounded-2xl border border-primary/30 bg-card p-4 md:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <section className="score-section mt-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-live px-3 py-1 text-xs font-bold uppercase tracking-widest text-foreground">
             <span className="h-2 w-2 animate-pulse rounded-full bg-foreground" />{" "}
             {currentBout.round}
@@ -104,121 +95,48 @@ function Score() {
             {mm}:{ss}
           </span>
         </div>
-        <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 sm:gap-4">
-          <CompactFighter w={a} label="A" />
-          <span className="mt-6 font-display text-base text-gold md:text-xl">VS</span>
-          <CompactFighter w={b} label="B" />
+        <div className="score-match mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
+          <div className="score-fighter score-fighter-a"><FighterCard w={a} label="A" /></div>
+          <span className="score-versus font-display text-xl text-gold md:text-3xl">VS</span>
+          <div className="score-fighter score-fighter-b"><FighterCard w={b} label="B" /></div>
         </div>
-        <div className="mt-4 flex h-2 overflow-hidden rounded-full border border-primary/30">
+        <div className="score-bar mt-4 flex h-2 overflow-hidden rounded-full bg-secondary">
           <div className="bg-gold transition-all duration-700" style={{ width: `${pct}%` }} />
           <div className="flex-1 bg-accent" />
         </div>
       </section>
+    </div>
+  );
+}
 
-      <SectionHeading className="mt-12">
-        Combats terminés <span className="text-muted-foreground">({finishedBouts.length})</span>
-      </SectionHeading>
-      <div className="space-y-3">
-        {finishedBouts.map((f) => (
-          <FinishedRow key={f.time} {...f} />
-        ))}
-      </div>
-
-      <SectionHeading className="mt-12">
-        À venir <span className="text-muted-foreground">({upcomingBouts.length})</span>
-      </SectionHeading>
-      <div className="space-y-3">
-        {upcomingBouts.map((u) => (
-          <UpcomingRow key={u.time} {...u} />
-        ))}
+function FighterCard({ w, label }: { w: Wrestler; label: "A" | "B" }) {
+  return (
+    <div className="score-card relative min-w-0 overflow-hidden rounded-2xl">
+      <img
+        src={w.photo}
+        alt={w.name}
+        className="aspect-[3/4] w-full object-cover sm:aspect-[4/5]"
+      />
+      <div className="absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent" />
+      <span className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-gold text-xs font-bold text-primary-foreground sm:left-3 sm:top-3 sm:h-7 sm:w-7">
+        {label}
+      </span>
+      <div className="score-card-info absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 p-2 text-center sm:gap-2 sm:p-4">
+        <p className="score-card-name w-full truncate font-display text-sm uppercase leading-tight sm:text-xl md:text-2xl">
+          {w.name}
+        </p>
+        <p className="score-card-wins font-semibold text-primary" aria-label={`${getWins(w.id)} victoires`}>
+          {getWins(w.id)} victoires
+        </p>
+        <LikeButton id={w.id} className="px-2 py-1 text-xs sm:px-3 sm:text-sm" />
       </div>
     </div>
   );
 }
 
-function SectionHeading({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <h2
-      className={`mb-4 flex items-center gap-2 font-display text-xl uppercase tracking-wide ${className}`}
-    >
-      {children}
-    </h2>
-  );
-}
-
-function CompactFighter({ w, label }: { w: Wrestler; label: "A" | "B" }) {
-  return (
-    <div className="flex min-w-0 flex-col items-center gap-1 text-center">
-      <div className="relative">
-        <img
-          src={w.photo}
-          alt={w.name}
-          className="h-12 w-12 rounded-full border-2 border-primary object-cover sm:h-16 sm:w-16"
-        />
-        <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-primary-foreground sm:h-6 sm:w-6 sm:text-xs">
-          {label}
-        </span>
-      </div>
-      <p className="w-full truncate font-display text-xs uppercase leading-tight sm:text-base md:text-lg">
-        {w.name}
-      </p>
-      <LikeButton id={w.id} className="px-2 py-1 text-xs" />
-    </div>
-  );
-}
-
-function FinishedRow({
-  a,
-  b,
-  winner,
-  time,
-  how,
-}: {
-  a: string;
-  b: string;
-  winner: string;
-  time: string;
-  how: string;
-}) {
-  const wa = getWrestler(a),
-    wb = getWrestler(b);
-  const winnerName = getWrestler(winner)?.name.split(" ")[0];
-  const cls = (id: string) =>
-    winner === id ? "font-semibold text-foreground" : "text-muted-foreground line-through";
-  return (
-    <div className="rounded-2xl border border-primary/15 bg-card/60 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-display text-lg text-gold">{time}</span>
-        <span className="text-xs uppercase tracking-wider text-muted-foreground">{how}</span>
-      </div>
-      <p className="mt-1.5 min-w-0 truncate">
-        <span className={cls(a)}>{wa?.name}</span>
-        <span className="mx-2 text-accent">vs</span>
-        <span className={cls(b)}>{wb?.name}</span>
-      </p>
-      <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-success">
-        ✓ Victoire de {winnerName}
-      </p>
-    </div>
-  );
-}
-
-function UpcomingRow({ a, b, time }: { a: string; b: string; time: string }) {
-  const wa = getWrestler(a),
-    wb = getWrestler(b);
-  return (
-    <div className="rounded-2xl border border-primary/15 bg-card/60 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-display text-lg text-gold">{time}</span>
-        <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent">
-          À venir
-        </span>
-      </div>
-      <p className="mt-1.5 min-w-0 truncate font-semibold">
-        {wa?.name} <span className="mx-2 text-accent">vs</span> {wb?.name}
-      </p>
-    </div>
-  );
+function getWins(wrestlerId: string) {
+  const recordedWins = finishedBouts.filter((bout) => bout.winner === wrestlerId).length;
+  return (getWrestler(wrestlerId)?.wins ?? 0) + recordedWins;
 }
 
 function Projection({

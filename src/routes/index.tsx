@@ -37,7 +37,7 @@ function Index() {
       <section className="mx-auto mt-4 grid max-w-7xl grid-cols-2 gap-4 px-4 md:grid-cols-4">
         {[
           ["47", "Éditions"],
-          ["8", "Régions"],
+          ["1", "Seul pays"],
           ["80", "Lutteurs engagés"],
           ["5", "Jours de combats"],
         ].map(([n, l]) => (
@@ -51,7 +51,7 @@ function Index() {
         ))}
       </section>
 
-      <section className="mx-auto mt-20 max-w-7xl px-4">
+      {/* <section className="mx-auto mt-20 max-w-7xl px-4">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">
@@ -68,7 +68,7 @@ function Index() {
             <WrestlerCard key={w.id} w={w} rank={i + 1} />
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="mx-auto mt-20 grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2">
         <img
